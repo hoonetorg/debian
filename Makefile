@@ -21,7 +21,7 @@ VERSION_FILE := VERSION
 VERSION := $(shell cat $(VERSION_FILE) )
 
 container:
-	for DIST in buster bullseye ; do \
+	for DIST in buster bullseye bookworm; do \
 		mkdir -p $$DIST $$DIST-slim ; \
 		wget -O $$DIST/rootfs.tar.xz https://github.com/debuerreotype/docker-debian-artifacts/raw/dist-amd64/$$DIST/rootfs.tar.xz ; \
 		wget -O $$DIST/Dockerfile https://github.com/debuerreotype/docker-debian-artifacts/raw/dist-amd64/$$DIST/Dockerfile ; \
@@ -54,7 +54,7 @@ gitpushver:
 .PHONY: regpush
 regpush:
 	curl -X POST https://$(REG)/api/v1/repository -d '{"namespace":"'$(REG_NS)'","repository":"'$(NAME)'","description":"Container image '$(NAME)'","visibility":"public"}' -H 'Authorization: Bearer '$(APIKEY__QUAY_IO)'' -H "Content-Type: application/json"
-	for DIST in buster bullseye ; do \
+	for DIST in buster bullseye bookworm; do \
 		buildah push $(REG)/$(REG_NS)/$(NAME):$$DIST ; \
 		buildah push $(REG)/$(REG_NS)/$(NAME):$$DIST-slim ; \
 		buildah push $(REG)/$(REG_NS)/$(NAME):$$DIST-$(VERSION) ; \
